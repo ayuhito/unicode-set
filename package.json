@@ -1,9 +1,9 @@
 {
-	"name": "uniset",
+	"name": "@ayuhito/unicode-set",
 	"version": "0.0.0",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/ayuhito/uniset.git"
+		"url": "git+https://github.com/ayuhito/unicode-set.git"
 	},
 	"description": "Immutable Unicode code point sets, range algebra and CSS unicode-range.",
 	"type": "module",
@@ -32,8 +32,8 @@
 		"coverage": "vitest run --coverage",
 		"format": "biome format --write .",
 		"lint": "biome lint --diagnostic-level=warn --error-on-warnings .",
-		"check": "biome check --diagnostic-level=warn --error-on-warnings . && tsc --noEmit && tsc -p tsconfig.runtime.json",
-		"bench": "pnpm build && node bench.mjs",
+		"check": "biome check --diagnostic-level=warn --error-on-warnings . && tsc && tsc --ignoreConfig --noEmit --target es2022 --lib es2022 src/*.ts",
+		"bench": "pnpm build && vitest bench --run --reporter=verbose --experimental.viteModuleRunner=false",
 		"ci": "pnpm check && pnpm coverage && pnpm build && node test/bundle.mjs && attw --pack . --profile esm-only"
 	},
 	"devDependencies": {

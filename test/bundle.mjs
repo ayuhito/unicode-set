@@ -34,15 +34,15 @@ async function bundle(entry, budget) {
 
 const text = await bundle('test/consumer.mjs', 1_600);
 assert.equal(text.consumer.count('A😀A'), 2);
-assert.equal(text.rendered('uniset/css'), undefined);
-assert.equal(text.rendered('uniset/hex'), undefined);
+assert.equal(text.rendered('@ayuhito/unicode-set/css'), undefined);
+assert.equal(text.rendered('@ayuhito/unicode-set/hex'), undefined);
 
 const hex = await bundle('test/hex-consumer.mjs', 256);
 assert.equal(hex.consumer.encode(65), '41');
-assert.equal(hex.rendered('uniset/css'), undefined);
-assert.deepEqual(hex.rendered('uniset/hex'), ['format']);
+assert.equal(hex.rendered('@ayuhito/unicode-set/css'), undefined);
+assert.deepEqual(hex.rendered('@ayuhito/unicode-set/hex'), ['format']);
 
 const css = await bundle('test/css-consumer.mjs', 1_920);
 assert.equal(css.consumer.count('U+41-5a'), 26);
-assert.equal(css.rendered('uniset/hex'), undefined);
-assert.deepEqual(css.rendered('uniset/css'), ['parse']);
+assert.equal(css.rendered('@ayuhito/unicode-set/hex'), undefined);
+assert.deepEqual(css.rendered('@ayuhito/unicode-set/css'), ['parse']);

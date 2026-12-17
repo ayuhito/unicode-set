@@ -22,7 +22,7 @@ import {
  *
  * @example
  * ```typescript
- * import { UnicodeSet } from 'uniset';
+ * import { UnicodeSet } from '@ayuhito/unicode-set';
  *
  * const ascii = UnicodeSet.range(0, 127);
  * const missing = new UnicodeSet('Café').difference(ascii);
@@ -43,7 +43,7 @@ export class UnicodeSet {
 	 *
 	 * @example
 	 * ```typescript
-	 * import { UnicodeSet } from 'uniset';
+	 * import { UnicodeSet } from '@ayuhito/unicode-set';
 	 *
 	 * new UnicodeSet([65, 90]).size; // 2 (A and Z)
 	 * new UnicodeSet([[65, 90]]).size; // 26 (A through Z)
@@ -81,7 +81,7 @@ export class UnicodeSet {
 	 *
 	 * @example
 	 * ```typescript
-	 * import { UnicodeSet } from 'uniset';
+	 * import { UnicodeSet } from '@ayuhito/unicode-set';
 	 *
 	 * const digits = UnicodeSet.range(0x30, 0x39);
 	 * digits.size; // 10
@@ -103,7 +103,7 @@ export class UnicodeSet {
 	 *
 	 * @example
 	 * ```typescript
-	 * import { UnicodeSet } from 'uniset';
+	 * import { UnicodeSet } from '@ayuhito/unicode-set';
 	 *
 	 * const fonts = [new UnicodeSet('AB'), new UnicodeSet('BC')];
 	 * const coverage = UnicodeSet.unionAll(fonts);
@@ -197,7 +197,7 @@ export class UnicodeSet {
 	 *
 	 * @example
 	 * ```typescript
-	 * import { UnicodeSet } from 'uniset';
+	 * import { UnicodeSet } from '@ayuhito/unicode-set';
 	 *
 	 * const left = new UnicodeSet('AB');
 	 * const right = new UnicodeSet('BC');
@@ -216,7 +216,7 @@ export class UnicodeSet {
 	 *
 	 * @example
 	 * ```typescript
-	 * import { UnicodeSet } from 'uniset';
+	 * import { UnicodeSet } from '@ayuhito/unicode-set';
 	 *
 	 * const left = new UnicodeSet('AB');
 	 * const right = new UnicodeSet('BC');
@@ -237,7 +237,7 @@ export class UnicodeSet {
 	 *
 	 * @example
 	 * ```typescript
-	 * import { UnicodeSet } from 'uniset';
+	 * import { UnicodeSet } from '@ayuhito/unicode-set';
 	 *
 	 * const left = new UnicodeSet('AB');
 	 * const right = new UnicodeSet('BC');
@@ -258,7 +258,7 @@ export class UnicodeSet {
 	 *
 	 * @example
 	 * ```typescript
-	 * import { UnicodeSet } from 'uniset';
+	 * import { UnicodeSet } from '@ayuhito/unicode-set';
 	 *
 	 * const left = new UnicodeSet('AB');
 	 * const right = new UnicodeSet('BC');
@@ -278,7 +278,7 @@ export class UnicodeSet {
 	 *
 	 * @example
 	 * ```typescript
-	 * import { UnicodeSet } from 'uniset';
+	 * import { UnicodeSet } from '@ayuhito/unicode-set';
 	 *
 	 * // Exclude surrogates to get all Unicode scalar values.
 	 * const scalars = UnicodeSet.range(0xd800, 0xdfff).complement();
@@ -307,7 +307,7 @@ export class UnicodeSet {
 	 *
 	 * @example
 	 * ```typescript
-	 * import { UnicodeSet } from 'uniset';
+	 * import { UnicodeSet } from '@ayuhito/unicode-set';
 	 *
 	 * const letters = new UnicodeSet('ABCXYZ');
 	 * [...letters.ranges()]; // [[65, 67], [88, 90]]

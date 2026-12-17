@@ -78,7 +78,7 @@
 			}
 		},
 		{
-			"includes": ["test/**", "bench.mjs"],
+			"includes": ["test/**"],
 			"linter": {
 				"rules": {
 					"correctness": {
@@ -91,7 +91,7 @@
 			}
 		},
 		{
-			"includes": ["test/*.test.ts"],
+			"includes": ["test/*.test.ts", "test/*.bench.mjs"],
 			"linter": {
 				"rules": {
 					"suspicious": {
@@ -101,7 +101,7 @@
 			}
 		},
 		{
-			"includes": ["test/*.mjs", "bench.mjs"],
+			"includes": ["test/*.mjs"],
 			"linter": {
 				"rules": {
 					"correctness": {

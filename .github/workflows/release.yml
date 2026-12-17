@@ -55,12 +55,12 @@ jobs:
       - name: Pack and verify the release tarball
         run: |
           npm pack --ignore-scripts
-          pnpm exec attw ./uniset-*.tgz --profile esm-only
+          pnpm exec attw ./ayuhito-unicode-set-*.tgz --profile esm-only
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: upload
         with:
-          name: uniset-${{ github.run_attempt }}
-          path: uniset-*.tgz
+          name: ayuhito-unicode-set-${{ github.run_attempt }}
+          path: ayuhito-unicode-set-*.tgz
           if-no-files-found: error
 
   publish:
@@ -81,13 +81,13 @@ jobs:
         env:
           VERSION: ${{ needs.pack.outputs.version }}
         run: |
-          tarball="./uniset-$VERSION.tgz"
+          tarball="./ayuhito-unicode-set-$VERSION.tgz"
           if ! npm publish "$tarball" --access public --provenance --ignore-scripts; then
             # A retry may find the upload succeeded before the previous job failed.
-            published=$(npm view "uniset@$VERSION" dist.integrity --prefer-online)
+            published=$(npm view "@ayuhito/unicode-set@$VERSION" dist.integrity --prefer-online)
             expected="sha512-$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)"
             if [[ "$published" != "$expected" ]]; then
-              echo "::error::Cannot confirm uniset@$VERSION matches the release tarball"
+              echo "::error::Cannot confirm @ayuhito/unicode-set@$VERSION matches the release tarball"
               exit 1
             fi
             echo "Identical tarball already published"

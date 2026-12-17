@@ -15,7 +15,7 @@ export type HexRange = readonly [start: string, end: string];
  *
  * @example
  * ```typescript
- * import * as hex from 'uniset/hex';
+ * import * as hex from '@ayuhito/unicode-set/hex';
  *
  * hex.parse('0041'); // 65
  * hex.parse('1f600'); // 128512
@@ -45,7 +45,7 @@ export function parse(value: string): number {
  *
  * @example
  * ```typescript
- * import * as hex from 'uniset/hex';
+ * import * as hex from '@ayuhito/unicode-set/hex';
  *
  * hex.format(65); // '41'
  * hex.format(65).padStart(4, '0'); // '0041'
@@ -83,7 +83,7 @@ function* decodeRanges(
  *
  * @example
  * ```typescript
- * import * as hex from 'uniset/hex';
+ * import * as hex from '@ayuhito/unicode-set/hex';
  *
  * const letters = hex.parseRanges([['41', '5A'], ['61', '7A']]);
  * letters.size; // 52
@@ -105,8 +105,8 @@ export function parseRanges(input: Iterable<HexRange>): UnicodeSet {
  *
  * @example
  * ```typescript
- * import { UnicodeSet } from 'uniset';
- * import * as hex from 'uniset/hex';
+ * import { UnicodeSet } from '@ayuhito/unicode-set';
+ * import * as hex from '@ayuhito/unicode-set/hex';
  *
  * const points = new UnicodeSet('ABCZ');
  * hex.formatRanges(points); // [['41', '43'], ['5A', '5A']]

@@ -19,8 +19,8 @@ function hex(point: number) {
  *
  * @example
  * ```typescript
- * import { UnicodeSet } from 'uniset';
- * import * as css from 'uniset/css';
+ * import { UnicodeSet } from '@ayuhito/unicode-set';
+ * import * as css from '@ayuhito/unicode-set/css';
  *
  * const letters = UnicodeSet.range(65, 90);
  * css.format(letters); // 'U+0041-005A'
@@ -43,7 +43,7 @@ export function format(set: UnicodeSet): string {
  *
  * @example
  * ```typescript
- * import * as css from 'uniset/css';
+ * import * as css from '@ayuhito/unicode-set/css';
  *
  * css.format(css.parse('U+41, U+42-5A, U+4??'));
  * // 'U+0041-005A, U+0400-04FF'

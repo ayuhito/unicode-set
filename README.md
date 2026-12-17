@@ -1,11 +1,11 @@
-# 🔤 uniset
+# 🔤 @ayuhito/unicode-set
 
 A zero-dependency JavaScript library for working with Unicode code point sets, hexadecimal ranges, and CSS `unicode-range`.
 
 ## Installation
 
 ```sh
-npm install uniset
+npm install @ayuhito/unicode-set
 ```
 
 ## Usage
@@ -15,7 +15,7 @@ npm install uniset
 `UnicodeSet` stores distinct code points as ranges. It accepts literal text, a single code point, or an iterable of points and inclusive ranges.
 
 ```typescript
-import { UnicodeSet } from 'uniset';
+import { UnicodeSet } from '@ayuhito/unicode-set';
 
 const letters = new UnicodeSet('ABAC');
 
@@ -36,7 +36,7 @@ A single visible character can contain several code points. For example, `'é'` 
 Operations return new sets without modifying the originals.
 
 ```typescript
-import { UnicodeSet } from 'uniset';
+import { UnicodeSet } from '@ayuhito/unicode-set';
 
 const a = new UnicodeSet('ABC');
 const b = new UnicodeSet('BCD');
@@ -54,7 +54,7 @@ all.size; // 6
 #### Set comparisons
 
 ```typescript
-import { UnicodeSet } from 'uniset';
+import { UnicodeSet } from '@ayuhito/unicode-set';
 
 const alphabet = UnicodeSet.range(65, 90);
 const vowels = new UnicodeSet('AEIOU');
@@ -67,10 +67,10 @@ vowels.equals(new UnicodeSet('UOIEA')); // true
 
 ### Hexadecimal helpers
 
-`uniset/hex` converts individual code points and ranges to and from hexadecimal strings. Use one to six digits without a prefix. Output is uppercase and unpadded.
+`@ayuhito/unicode-set/hex` converts individual code points and ranges to and from hexadecimal strings. Use one to six digits without a prefix. Output is uppercase and unpadded.
 
 ```typescript
-import * as hex from 'uniset/hex';
+import * as hex from '@ayuhito/unicode-set/hex';
 
 hex.parse('0041'); // 65
 hex.format(65); // '41'
@@ -86,10 +86,10 @@ hex.formatRanges(letters); // [['41', '5A']]
 
 ### CSS helpers
 
-`uniset/css` converts between a `UnicodeSet` and a CSS `unicode-range` value. Pass just the value, without the property name or semicolon. Each trailing `?` stands for one hexadecimal digit.
+`@ayuhito/unicode-set/css` converts between a `UnicodeSet` and a CSS `unicode-range` value. Pass just the value, without the property name or semicolon. Each trailing `?` stands for one hexadecimal digit.
 
 ```typescript
-import * as css from 'uniset/css';
+import * as css from '@ayuhito/unicode-set/css';
 
 const coverage = css.parse('U+41, U+42-5A, U+1F6??');
 
@@ -102,4 +102,4 @@ css.format(coverage); // 'U+0041-005A, U+1F600-1F6FF'
 
 ## API Reference
 
-[UnicodeSet](https://github.com/ayuhito/uniset/blob/main/src/set.ts) · [Hexadecimal](https://github.com/ayuhito/uniset/blob/main/src/hex.ts) · [CSS](https://github.com/ayuhito/uniset/blob/main/src/css.ts)
+[UnicodeSet](https://github.com/ayuhito/unicode-set/blob/main/src/set.ts) · [Hexadecimal](https://github.com/ayuhito/unicode-set/blob/main/src/hex.ts) · [CSS](https://github.com/ayuhito/unicode-set/blob/main/src/css.ts)
