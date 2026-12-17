@@ -1,0 +1,49 @@
+{
+	"name": "uniset",
+	"version": "0.0.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ayuhito/uniset.git"
+	},
+	"description": "Immutable Unicode code point sets, range algebra and CSS unicode-range.",
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./css": {
+			"types": "./dist/css.d.ts",
+			"default": "./dist/css.js"
+		},
+		"./hex": {
+			"types": "./dist/hex.d.ts",
+			"default": "./dist/hex.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"packageManager": "pnpm@11.22.0",
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"coverage": "vitest run --coverage",
+		"format": "biome format --write .",
+		"lint": "biome lint --diagnostic-level=warn --error-on-warnings .",
+		"check": "biome check --diagnostic-level=warn --error-on-warnings . && tsc --noEmit && tsc -p tsconfig.runtime.json",
+		"bench": "pnpm build && node bench.mjs",
+		"ci": "pnpm check && pnpm coverage && pnpm build && node test/bundle.mjs && attw --pack . --profile esm-only"
+	},
+	"devDependencies": {
+		"@arethetypeswrong/cli": "0.18.6",
+		"@biomejs/biome": "2.6.11",
+		"@hegeldev/hegel": "0.6.6",
+		"@types/node": "26.6.12",
+		"@vitest/coverage-v8": "5.1.2",
+		"tsdown": "0.23.10",
+		"typescript": "7.0.2",
+		"vitest": "5.1.2"
+	}
+}

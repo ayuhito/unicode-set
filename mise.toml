@@ -1,0 +1,6 @@
+[tools]
+node = "26.15.0"
+
+[settings]
+# Use the packageManager pin in package.json for pnpm.
+idiomatic_version_file_enable_tools = ["pnpm"]
